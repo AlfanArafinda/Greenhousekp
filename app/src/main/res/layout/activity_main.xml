@@ -1,0 +1,132 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#a4ffaa"
+        android:padding="8dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Greenhouse"
+            android:textColor="#000000"
+            android:textStyle="bold"
+            android:textSize="20sp" />
+    </LinearLayout>
+
+    <!-- Container kotak utama (lux meter) -->
+    <FrameLayout
+        android:id="@+id/luxContainer"
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:background="@drawable/gambar1"
+        android:layout_centerInParent="true">
+
+        <!-- 4 overlay transparan -->
+        <View
+            android:id="@+id/overlay1"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_gravity="top|left" />
+
+        <View
+            android:id="@+id/overlay2"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_gravity="top|right" />
+
+        <View
+            android:id="@+id/overlay3"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_gravity="bottom|left" />
+
+        <View
+            android:id="@+id/overlay4"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_gravity="bottom|right" />
+    </FrameLayout>
+
+    <!-- ImageView di samping kanan FrameLayout, tinggi sama (300dp), lebar kecil (40dp) -->
+    <ImageView
+        android:id="@+id/ivColorBar"
+        android:layout_width="40dp"
+        android:layout_height="300dp"
+        android:layout_toRightOf="@id/luxContainer"
+        android:layout_alignTop="@id/luxContainer"
+        android:layout_marginStart="16dp"
+        android:src="@drawable/warna_status"
+        android:scaleType="fitXY"
+        android:contentDescription="Color Bar Lux" />
+
+    <TextView
+        android:id="@+id/tvSuhu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/luxContainer"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_suhu"
+        android:text="Suhu: -- °C"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#000000"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp" />
+
+
+
+    <!-- Footer bar dengan ImageView sebagai menu -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:padding="8dp"
+        android:background="@drawable/bg_footer"
+        android:layout_alignParentBottom="true">
+
+        <ImageView
+            android:id="@+id/btnHome"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_weight="1"
+            android:contentDescription="Home"
+            android:src="@drawable/icon_home"
+            app:tint="@android:color/white" />
+
+        <ImageView
+            android:id="@+id/btnHistory"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_weight="1"
+            android:contentDescription="History"
+            android:src="@drawable/icon_history"
+            app:tint="@android:color/white" />
+
+        <ImageView
+            android:id="@+id/btnChart"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_weight="1"
+            android:contentDescription="Chart"
+            android:src="@drawable/grafik"
+            android:clickable="true"
+            android:focusable="true"
+            app:tint="@android:color/white" />
+    </LinearLayout>
+
+
+
+</RelativeLayout>
